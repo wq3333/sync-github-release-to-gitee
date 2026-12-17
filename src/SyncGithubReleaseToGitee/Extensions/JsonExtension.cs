@@ -13,7 +13,7 @@ namespace SyncGithubReleaseToGitee.Extensions
             {
                 var serializer = new DataContractJsonSerializer(typeof(T));
                 byte[] jsonBytes = Encoding.UTF8.GetBytes(json);
-                using (var stream = new MemoryStream(jsonBytes))
+                using(var stream = new MemoryStream(jsonBytes))
                 {
                     var deserialized = (T)serializer.ReadObject(stream);
                     return deserialized;
@@ -30,7 +30,7 @@ namespace SyncGithubReleaseToGitee.Extensions
             try
             {
                 var serializer = new DataContractJsonSerializer(typeof(T));
-                using (var stream = new MemoryStream())
+                using(var stream = new MemoryStream())
                 {
                     serializer.WriteObject(stream, obj);
                     string json = Encoding.UTF8.GetString(stream.ToArray());

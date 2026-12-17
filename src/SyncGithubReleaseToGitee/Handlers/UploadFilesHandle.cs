@@ -8,7 +8,9 @@ namespace SyncGithubReleaseToGitee.Handlers
     public class UploadFilesHandle : BaseHandle
     {
         public UploadFilesHandle(HandleContext context) : base(context)
-        { }
+        {
+
+        }
 
         protected override void HandleInternal()
         {
@@ -16,17 +18,24 @@ namespace SyncGithubReleaseToGitee.Handlers
             {
                 Context.LastRelease.Assets.ForEach(x =>
                 {
-                    var content = new MultipartFormDataContent
+                    var retryCount = 0;
+                    HttpResponseMessage response = null;
+                    try
                     {
-                        { new StringContent(Context.Parameter.GiteeToken), "access_token" },
-                        { new StreamContent(File.OpenRead(x.FilePath)), "file",x.FilePath }
-                    };
-                    var response = client.PostAsync($"https://gitee.com/api/v5/repos/{Context.Parameter.TargetRepo}/releases/{Context.ReleaseId}/attach_files?access_token={Context.Parameter.GiteeToken}", content).GetAwaiter().GetResult();
-                    if (!response.IsSuccessStatusCode)
+                        var content = new MultipartFormDataContent
+                        {
+                            { new StringContent(Context.Parameter.GiteeToken), "access_token" },
+                            { new StreamContent(File.OpenRead(x.FilePath)), "file",x.FilePath }
+                        };
+                        response = client.PostAsync($"https://gitee.com/api/v5/repos/{Context.Parameter.TargetRepo}/releases/{Context.ReleaseId}/attach_files?access_token={Context.Parameter.GiteeToken}", content).GetAwaiter().GetResult();
+                        if (!response.IsSuccessStatusCode) throw new Exception($"upload file '{x.Name}' failed");
+                    }
+                    catch
                     {
-                        Console.WriteLine($"upload file '{x.Name}' failed:{response.StatusCode}");
+                        retryCount++;
+                        if (retryCount >= 5) throw new Exception("failed upload");
+                        Console.WriteLine($"upload file '{x.Name}' failed:{response?.StatusCode}");
                         Console.WriteLine($"url:https://gitee.com/api/v5/repos/{Context.Parameter.TargetRepo}/releases/{Context.ReleaseId}/attach_files");
-                        throw new Exception($"upload file '{x.Name}' failed");
                     }
                 });
             }

@@ -1,5 +1,5 @@
-﻿using System;
-using SyncGithubReleaseToGitee.Extensions;
+﻿using SyncGithubReleaseToGitee.Extensions;
+using System;
 
 namespace SyncGithubReleaseToGitee
 {

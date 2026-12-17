@@ -8,7 +8,9 @@ namespace SyncGithubReleaseToGitee.Handlers
     public class GetLastReleaseHandle : BaseHandle
     {
         public GetLastReleaseHandle(HandleContext context) : base(context)
-        { }
+        {
+
+        }
 
         protected override void HandleInternal()
         {
@@ -19,6 +21,7 @@ namespace SyncGithubReleaseToGitee.Handlers
                 if (!response.IsSuccessStatusCode) throw new Exception($"get last release failed:{json}");
                 Context.LastRelease = json.Deserialize<LastReleaseResponse>();
             }
+
         }
     }
 }

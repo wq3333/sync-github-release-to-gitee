@@ -9,8 +9,10 @@ namespace SyncGithubReleaseToGitee.Handlers
 {
     public class RemoveExistHandle : BaseHandle
     {
-        public RemoveExistHandle(HandleContext context) : base(context)
-        { }
+        public RemoveExistHandle(HandleContext context):base(context)
+        {
+
+        }
 
         protected override void HandleInternal()
         {

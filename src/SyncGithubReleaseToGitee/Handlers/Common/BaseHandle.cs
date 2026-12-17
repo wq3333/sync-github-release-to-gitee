@@ -24,7 +24,7 @@ namespace SyncGithubReleaseToGitee.Handlers.Common
             catch (Exception ex)
             {
                 Console.WriteLine($"{handlerName} failed:{ex.Message}");
-                throw ex;
+                throw;
             }
         }
 

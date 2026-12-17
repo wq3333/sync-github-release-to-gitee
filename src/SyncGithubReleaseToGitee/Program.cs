@@ -1,6 +1,6 @@
-﻿using System;
-using SyncGithubReleaseToGitee.Handlers;
+﻿using SyncGithubReleaseToGitee.Handlers;
 using SyncGithubReleaseToGitee.Handlers.Common;
+using System;
 
 namespace SyncGithubReleaseToGitee
 {

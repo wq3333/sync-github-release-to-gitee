@@ -8,7 +8,9 @@ namespace SyncGithubReleaseToGitee.Handlers
     public class DownloadFilesHandle : BaseHandle
     {
         public DownloadFilesHandle(HandleContext context) : base(context)
-        { }
+        {
+
+        }
 
         protected override void HandleInternal()
         {
