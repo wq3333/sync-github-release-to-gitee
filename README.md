@@ -19,7 +19,7 @@ jobs:
     runs-on: windows-latest 
     steps:
     - name: getExeFile
-      run: (new-object System.Net.WebClient).DownloadFile('https://github.com/yibei333/sync-github-release-to-gitee/releases/download/1.0.0/SyncGithubReleaseToGitee.exe','./SyncGithubReleaseToGitee.exe')
+      run: (new-object System.Net.WebClient).DownloadFile('https://github.com/wq3333/sync-github-release-to-gitee/releases/download/1.0.0/SyncGithubReleaseToGitee.exe','./SyncGithubReleaseToGitee.exe')
 
     - name: sync
       env:
