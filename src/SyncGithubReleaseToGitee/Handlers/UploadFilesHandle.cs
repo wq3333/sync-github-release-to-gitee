@@ -31,6 +31,7 @@ namespace SyncGithubReleaseToGitee.Handlers
                             };
                             response = client.PostAsync($"https://gitee.com/api/v5/repos/{Context.Parameter.TargetRepo}/releases/{Context.ReleaseId}/attach_files?access_token={Context.Parameter.GiteeToken}", content).GetAwaiter().GetResult();
                             if (!response.IsSuccessStatusCode) throw new Exception($"upload file '{x.Name}' failed");
+                            return;
                         }
                         catch
                         {
