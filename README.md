@@ -3,7 +3,7 @@
 
 # 起步
 * 需要在https://gitee.com/profile/personal_access_tokens新建一个token。
-* 在github中添加secrets(https://github.com/{owner}/{repo}/settings/secrets/actions),名称为GITEE_TOKEN,值为上一步骤生成的token。
+* 在github中添加secrets(https://github.com/{owner}/{repo}/settings/secrets/actions) ,名称为GITEE_TOKEN,值为上一步骤生成的token。
 * 添加一个工作流模板sync_release_to_gitee.yml
 ```yml
 name: sync_release_to_gitee
