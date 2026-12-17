@@ -24,6 +24,7 @@ namespace SyncGithubReleaseToGitee.Handlers
                     {
                         try
                         {
+                            Console.WriteLine($"uploading file '{x.Name}'");
                             var content = new MultipartFormDataContent
                             {
                                 { new StringContent(Context.Parameter.GiteeToken), "access_token" },
@@ -31,6 +32,7 @@ namespace SyncGithubReleaseToGitee.Handlers
                             };
                             response = client.PostAsync($"https://gitee.com/api/v5/repos/{Context.Parameter.TargetRepo}/releases/{Context.ReleaseId}/attach_files?access_token={Context.Parameter.GiteeToken}", content).GetAwaiter().GetResult();
                             if (!response.IsSuccessStatusCode) throw new Exception($"upload file '{x.Name}' failed");
+                            Console.WriteLine($"uploading file '{x.Name}' success");
                             return;
                         }
                         catch
