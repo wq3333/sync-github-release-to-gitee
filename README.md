@@ -2,7 +2,7 @@
 自动同步github的release到gitee。
 
 # 起步
-* 需要在https://gitee.com/profile/personal_access_tokens新建一个token。
+* 需要在 https://gitee.com/profile/personal_access_tokens 新建一个token。
 * 在github中添加secrets(https://github.com/{owner}/{repo}/settings/secrets/actions) ,名称为GITEE_TOKEN,值为上一步骤生成的token。
 * 添加一个工作流模板sync_release_to_gitee.yml
 ```yml
