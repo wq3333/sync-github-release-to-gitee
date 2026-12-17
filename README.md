@@ -1,5 +1,5 @@
 # sync-github-release-to-gitee
-自动同步github的release到gitee。
+自动同步github的最新release到gitee(注意只会保留最新一版的release,其它release会自动删除)。
 
 # 起步
 * 需要在 https://gitee.com/profile/personal_access_tokens 新建一个token。
