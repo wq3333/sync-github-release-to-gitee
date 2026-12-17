@@ -8,7 +8,18 @@ namespace SyncGithubReleaseToGitee
     {
         static void Main()
         {
-            var parameters = ParameterExtension.GetParameter();
+            Parameter parameters;
+            try
+            {
+                parameters = ParameterExtension.GetParameter();
+            }
+            catch (ArgumentException ex)
+            {
+                Console.Error.WriteLine(ex.Message);
+                Environment.ExitCode = 1;
+                return;
+            }
+
             var context = new HandleContext(parameters);
             new RemoveExistHandle(context).Handle();
             new GetLastReleaseHandle(context).Handle();

@@ -14,7 +14,7 @@ namespace SyncGithubReleaseToGitee.Handlers
         {
             using (var client = Context.CreateGithubHttpClient())
             {
-                var response = client.GetAsync($"https://api.github.com/repos/{Context.Parameter.Repo}/releases/latest").GetAwaiter().GetResult();
+                var response = client.GetAsync($"https://api.github.com/repos/{Context.Parameter.SourceRepo}/releases/latest").GetAwaiter().GetResult();
                 var json = response.Content?.ReadAsStringAsync()?.GetAwaiter().GetResult();
                 if (!response.IsSuccessStatusCode) throw new Exception($"get last release failed:{json}");
                 Context.LastRelease = json.Deserialize<LastReleaseResponse>();
