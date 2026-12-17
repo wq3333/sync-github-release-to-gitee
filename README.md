@@ -3,7 +3,7 @@
 
 # 起步
 * 需要在 https://gitee.com/profile/personal_access_tokens 新建一个token。
-* 需要手动在gitee里面创建github的镜像仓库
+* 需要手动在gitee里面创建一个目标仓库。
 * 需要在同步工作流中手动指定 Gitee 目标仓库 `target_repo`，格式为 `owner/repo`，例如 `my-gitee-name/my-repo`。它必须是 Gitee 上的仓库标识，不能使用 `${{ github.repository }}`；`repo` 只用于定位 GitHub 来源仓库。
 * 在github中添加secrets(https://github.com/{owner}/{repo}/settings/secrets/actions) ,名称为GITEE_TOKEN,值为上一步骤生成的token。
 * 添加一个工作流模板sync_release_to_gitee.yml
