@@ -27,7 +27,7 @@ namespace SyncGithubReleaseToGitee.Handlers
                     fileStream.Dispose();
                     stream.Close();
                     stream.Dispose();
-                    Console.WriteLine($"download file {x.Name} complete");
+                    Console.WriteLine($"download file {x.Name} complete,length:{new FileInfo(x.FilePath).Length}");
                 });
             }
         }
