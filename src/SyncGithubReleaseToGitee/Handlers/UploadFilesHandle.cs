@@ -30,14 +30,12 @@ namespace SyncGithubReleaseToGitee.Handlers
                         {
                             Console.WriteLine($"uploading file '{x.Name}'");
                             fileStream = new FileStream(x.FilePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
-                            var length = fileStream.Length;
-                            fileStream.Seek(0, SeekOrigin.Begin);
                             var content = new MultipartFormDataContent
                             {
                                 { new StringContent(Context.Parameter.GiteeToken), "access_token" },
                                 { new StreamContent(fileStream), "file", x.Name }
                             };
-                            var progressContent = new ProgressableHttpContent(content, length);
+                            var progressContent = new ProgressableHttpContent(content);
                             progressContent.ProgressChanged += (transferred, total) =>
                             {
                                 double percent = total > 0 ? (double)transferred / total * 100 : 0;
@@ -70,9 +68,10 @@ namespace SyncGithubReleaseToGitee.Handlers
         public long TransferredBytes { get; private set; }
         public event Action<long, long> ProgressChanged;
 
-        public ProgressableHttpContent(HttpContent innerContent, long length)
+        public ProgressableHttpContent(HttpContent innerContent)
         {
             _innerContent = innerContent;
+            TryComputeLength(out var length);
             TotalBytes = length;
             foreach (var header in _innerContent.Headers)
                 Headers.TryAddWithoutValidation(header.Key, header.Value);
@@ -97,7 +96,12 @@ namespace SyncGithubReleaseToGitee.Handlers
 
         protected override bool TryComputeLength(out long length)
         {
-            length = TotalBytes;
+            length = 0;
+            var method = typeof(HttpContent).GetMethod("TryComputeLength", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            if (method == null) return false;
+            var args = new object[] { (long)0 };
+            if (!(bool)method.Invoke(_innerContent, args)) return false;
+            length = (long)args[0];
             return true;
         }
     }
