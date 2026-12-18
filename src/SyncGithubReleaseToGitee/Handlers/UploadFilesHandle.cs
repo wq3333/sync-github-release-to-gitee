@@ -32,7 +32,6 @@ namespace SyncGithubReleaseToGitee.Handlers
                             fileStream = new FileStream(x.FilePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
                             var content = new MultipartFormDataContent
                             {
-                                { new StringContent(Context.Parameter.GiteeToken), "access_token" },
                                 { new StreamContent(fileStream), "file", x.Name }
                             };
                             var progressContent = new ProgressableHttpContent(content);
@@ -41,7 +40,7 @@ namespace SyncGithubReleaseToGitee.Handlers
                                 double percent = total > 0 ? (double)transferred / total * 100 : 0;
                                 Console.WriteLine($"uploading file '{x.Name}',progress:{percent:F2}%");
                             };
-                            response = client.PostAsync($"https://gitee.com/api/v5/repos/{Context.Parameter.TargetRepo}/releases/{Context.ReleaseId}/attach_files", progressContent).GetAwaiter().GetResult();
+                            response = client.PostAsync($"https://gitee.com/api/v5/repos/{Context.Parameter.TargetRepo}/releases/{Context.ReleaseId}/attach_files?access_token={Uri.EscapeDataString(Context.Parameter.GiteeToken)}", progressContent).GetAwaiter().GetResult();
                             if (!response.IsSuccessStatusCode) throw new Exception($"upload file '{x.Name}' failed,error:{response.Content.ReadAsStringAsync().GetAwaiter().GetResult()}");
                             Console.WriteLine($"uploading file '{x.Name}' success");
                             return;
