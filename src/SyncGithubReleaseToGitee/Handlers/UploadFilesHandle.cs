@@ -28,6 +28,7 @@ namespace SyncGithubReleaseToGitee.Handlers
                     {
                         using (var client = new HttpClient())
                         {
+                            client.Timeout = TimeSpan.FromHours(24);
                             Console.WriteLine($"uploading file '{x.Name}'");
                             fileStream = new FileStream(x.FilePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
                             var content = new MultipartFormDataContent
